@@ -7,7 +7,9 @@
  var mob=function(){return window.innerWidth<=820};
  /* whatsapp */
  $$("[data-wa]").forEach(function(a){if(WA){a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(a.dataset.msg||MSG);a.target="_blank";a.rel="noopener"}});
- var wn=$("#wn");if(wn&&WA)wn.textContent="+"+WA;
+ /* depoimentos: lista vem de assets/config.js (window.DEPOIMENTOS). Vazia = secao removida */
+ var DEP=(window.DEPOIMENTOS||[]).filter(function(d){return d&&d.texto}),ds=$("#depoimentos");if(ds){if(DEP.length){var dg=$("#depgrid");DEP.forEach(function(d){var c=document.createElement("figure");c.className="dc rvl";var q=document.createElement("blockquote");q.textContent=d.texto;var f=document.createElement("figcaption"),n=document.createElement("b");n.textContent=d.nome||"";f.appendChild(n);if(d.empresa){var e=document.createElement("span");e.textContent=d.empresa;f.appendChild(e)}c.appendChild(q);c.appendChild(f);dg.appendChild(c)});ds.hidden=false}else{ds.parentNode.removeChild(ds)}}
+ 
  /* abertura com cortinas */
  var pre=$("#pre");
  function ready(){document.body.classList.remove("pre");document.body.classList.add("ready")}
