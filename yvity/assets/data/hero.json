@@ -1,0 +1,50 @@
+{
+ "intervalo": 5.5,
+ "slides": [
+  {
+   "imagem": "assets/img/full/y036.webp",
+   "alt": "Cozinha em corredor com eletros embutidos",
+   "titulo": "Cozinha",
+   "legenda": "Corredor com eletros embutidos",
+   "link": "ambientes.html#cozinha",
+   "link_texto": "Ver ambiente",
+   "ordem": 1
+  },
+  {
+   "imagem": "assets/img/full/y037.webp",
+   "alt": "Cozinha com armários em madeira e laca branca",
+   "titulo": "Cozinha",
+   "legenda": "Madeira e laca branca",
+   "link": "ambientes.html#cozinha",
+   "link_texto": "Ver ambiente",
+   "ordem": 2
+  },
+  {
+   "imagem": "assets/img/full/y059.webp",
+   "alt": "Estar com painel em pedra e rack em ripado",
+   "titulo": "Estar",
+   "legenda": "Painel em pedra e rack em ripado",
+   "link": "ambientes.html#estar",
+   "link_texto": "Ver ambiente",
+   "ordem": 3
+  },
+  {
+   "imagem": "assets/img/full/y056.webp",
+   "alt": "Cozinha com iluminação sob os armários",
+   "titulo": "Cozinha",
+   "legenda": "Luz desenhada sob os armários",
+   "link": "ambientes.html#cozinha",
+   "link_texto": "Ver ambiente",
+   "ordem": 4
+  },
+  {
+   "imagem": "assets/img/full/y024.webp",
+   "alt": "Estar com sofá, painel e rack",
+   "titulo": "Estar",
+   "legenda": "Sofá, painel e rack",
+   "link": "ambientes.html#estar",
+   "link_texto": "Ver ambiente",
+   "ordem": 5
+  }
+ ]
+}

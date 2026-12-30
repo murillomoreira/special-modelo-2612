@@ -1,0 +1,68 @@
+{
+ "intervalo": 5.5,
+ "slides": [
+  {
+   "imagem": "assets/img/full/p002.webp",
+   "alt": "Sala de reunião com mesa longa e vista para a cidade",
+   "legenda": "Mesa longa com vista para a cidade",
+   "ordem": 1,
+   "titulo": "Sala de reunião",
+   "link": "projetos.html?cat=reu",
+   "link_texto": "Ver projetos"
+  },
+  {
+   "imagem": "assets/img/full/p004.webp",
+   "alt": "Sala de diretoria com janelas amplas",
+   "legenda": "Janelas amplas e mesa de reunião",
+   "ordem": 2,
+   "titulo": "Sala de diretoria",
+   "link": "projetos.html?cat=esc",
+   "link_texto": "Ver projetos"
+  },
+  {
+   "imagem": "assets/img/full/p001.webp",
+   "alt": "Escritório com balcões em madeira",
+   "legenda": "Atendimento com balcões em madeira",
+   "ordem": 3,
+   "titulo": "Escritório",
+   "link": "projetos.html?cat=esc",
+   "link_texto": "Ver projetos"
+  },
+  {
+   "imagem": "assets/img/full/p005.webp",
+   "alt": "Sala de reunião com cadeiras vermelhas",
+   "legenda": "Cadeiras vermelhas em volta da mesa",
+   "ordem": 4,
+   "titulo": "Sala de reunião",
+   "link": "projetos.html?cat=reu",
+   "link_texto": "Ver projetos"
+  },
+  {
+   "imagem": "assets/img/full/p025.webp",
+   "alt": "Sala de reunião com estante",
+   "legenda": "Com estante ao fundo",
+   "ordem": 5,
+   "titulo": "Sala de reunião",
+   "link": "projetos.html?cat=reu",
+   "link_texto": "Ver projetos"
+  },
+  {
+   "imagem": "assets/img/full/p043.webp",
+   "alt": "Auditório com poltronas",
+   "legenda": "Poltronas para treinamentos e palestras",
+   "ordem": 6,
+   "titulo": "Auditório",
+   "link": "projetos.html?cat=aud",
+   "link_texto": "Ver projetos"
+  },
+  {
+   "imagem": "assets/img/full/p003.webp",
+   "alt": "Lounge e recepção",
+   "legenda": "Lounge e área de espera",
+   "ordem": 7,
+   "titulo": "Recepção",
+   "link": "projetos.html?cat=rec",
+   "link_texto": "Ver projetos"
+  }
+ ]
+}

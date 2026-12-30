@@ -62,3 +62,53 @@
  var fm=$("#fm");if(fm)fm.addEventListener("submit",function(e){e.preventDefault();var g=function(s){return $(s).value};var m="Olá! Vi o site da Yvity e quero conhecer o showroom.\nNome: "+g("#f1")+"\nWhatsApp: "+g("#f2")+"\nCidade: "+g("#f3")+"\nJá tenho arquiteto: "+g("#f4")+"\nSobre o ambiente: "+g("#f5");
   window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(m),"_blank")});
 })();
+
+/* hero: slideshow (le assets/data/hero.json; em file:// usa assets/data/data.js). Avanca sozinho; so transform/opacity. */
+;(function(){
+ var d=document,$=function(s,c){return(c||d).querySelector(s)},$$=function(s,c){return[].slice.call((c||d).querySelectorAll(s))};
+ var roots=$$("[data-hs]");if(!roots.length)return;
+ var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+ function el(t,c){var e=d.createElement(t);if(c)e.className=c;return e}
+ function pad(n){return(n<10?"0":"")+n}
+ function load(cb){
+  function fb(){var s=d.createElement("script");s.src="assets/data/data.js";s.onload=function(){cb(window.DATA||{})};s.onerror=function(){cb({})};d.head.appendChild(s)}
+  if(location.protocol==="file:"||!window.fetch)return fb();
+  fetch("assets/data/hero.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(h){cb({hero:h})}).catch(fb)}
+ function init(root,h){
+  if(!h||!h.slides||!h.slides.length)return;
+  var L=h.slides.slice().sort(function(a,b){return(a.ordem||0)-(b.ordem||0)}),N=L.length,iv=h.intervalo||5.5;
+  var box=$(".hs-frame",root),prog=$(".hs-prog",root),num=$(".hs-num",root),cap=$(".hs-cap",root),t=$(".hs-t span",root),l=$(".hs-l",root),a=$(".hs-a",root),ctl=$(".hs-ctl",root);
+  if(!box)return;
+  var first=$(".s",box),slides=[],segs=[],cur=0,hold=false;
+  $$(".s",box).forEach(function(w,i){if(i)box.removeChild(w)});
+  box.style.setProperty("--d",(iv+1.8)+"s");root.style.setProperty("--iv",iv+"s");
+  L.forEach(function(s,i){var w,im;
+   if(i===0&&first){w=first;im=$("img",w);if(im.getAttribute("src")!==s.imagem)im.src=s.imagem;im.alt=s.alt||""}
+   else{w=el("div","s");im=new Image();im.alt=s.alt||"";im.decoding="async";im.dataset.src=s.imagem;w.appendChild(im);box.appendChild(w)}
+   w.className="s k"+(i%4)+(i===0?" on":"");slides.push(w);
+   if(prog){var b=el("button");b.type="button";b.setAttribute("aria-label","Foto "+(i+1));b.appendChild(el("b"));b.onclick=function(){go(i)};prog.appendChild(b);segs.push(b)}});
+  function ld(i){var im=$("img",slides[i]);if(im&&!im.getAttribute("src"))im.src=im.dataset.src}
+  function setCap(){var s=L[cur];
+   if(num)num.innerHTML="<b>"+pad(cur+1)+"</b><span> / "+pad(N)+"</span>";
+   if(t)t.textContent=s.titulo||s.legenda||"";if(l)l.textContent=s.titulo?(s.legenda||""):"";
+   if(a){if(s.link){a.href=s.link;a.textContent=s.link_texto||"Ver projetos";a.hidden=false}else a.hidden=true}
+   if(cap){cap.classList.remove("ani");void cap.offsetWidth;cap.classList.add("ani")}}
+  function setSegs(){segs.forEach(function(b,i){b.classList.remove("run","done");if(i<cur)b.classList.add("done");
+   else if(i===cur){void b.offsetWidth;b.classList.add(reduce?"done":"run")}})}
+  function go(n){var prev=cur;cur=(n+N)%N;ld(cur);ld((cur+1)%N);
+   slides.forEach(function(w,i){w.classList.remove("on","prev");if(i===cur)w.classList.add("on");else if(i===prev&&prev!==cur)w.classList.add("prev")});
+   setCap();setSegs()}
+  if(N<2){return}
+  if(ctl)ctl.hidden=false;ld(1);
+  var pv=$(".pv",root),nx=$(".nx",root);if(pv)pv.onclick=function(){go(cur-1)};if(nx)nx.onclick=function(){go(cur+1)};
+  /* o fim da barra de progresso do slide atual passa para o proximo */
+  if(prog)prog.addEventListener("animationend",function(e){if(e.animationName==="hsprog")go(cur+1)});
+  /* pausa so ao tocar/segurar (e retoma sozinho ao soltar) */
+  root.addEventListener("pointerdown",function(e){if(e.target.closest&&e.target.closest("a,button"))return;hold=true;root.classList.add("hold")});
+  function rel(){if(hold){hold=false;root.classList.remove("hold")}}
+  d.addEventListener("pointerup",rel);d.addEventListener("pointercancel",rel);window.addEventListener("blur",rel);
+  /* fora da tela: pausa (economiza processamento) */
+  if("IntersectionObserver" in window)new IntersectionObserver(function(es){root.classList.toggle("off",!es[0].isIntersecting)}).observe(root);
+  setCap();setSegs()}
+ load(function(D){roots.forEach(function(r){init(r,D.hero)})});
+})();

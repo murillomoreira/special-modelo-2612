@@ -1,0 +1,60 @@
+{
+ "itens": [
+  {
+   "id": "reu",
+   "nome": "Salas de reunião",
+   "curto": "Reunião",
+   "imagem": "assets/img/full/p002.webp",
+   "miniatura": "assets/img/th/p002.webp",
+   "ordem": 1
+  },
+  {
+   "id": "esc",
+   "nome": "Escritórios",
+   "curto": "Escritório",
+   "imagem": "assets/img/full/p001.webp",
+   "miniatura": "assets/img/th/p001.webp",
+   "ordem": 2
+  },
+  {
+   "id": "cli",
+   "nome": "Clínicas e consultórios",
+   "curto": "Clínica",
+   "imagem": "assets/img/full/p095.webp",
+   "miniatura": "assets/img/th/p095.webp",
+   "ordem": 3
+  },
+  {
+   "id": "rec",
+   "nome": "Recepções",
+   "curto": "Recepção",
+   "imagem": "assets/img/full/p100.webp",
+   "miniatura": "assets/img/th/p100.webp",
+   "ordem": 4
+  },
+  {
+   "id": "hub",
+   "nome": "Hubs e corporativo",
+   "curto": "Hub",
+   "imagem": "assets/img/full/p088.webp",
+   "miniatura": "assets/img/th/p088.webp",
+   "ordem": 5
+  },
+  {
+   "id": "com",
+   "nome": "Comércio e lojas",
+   "curto": "Loja",
+   "imagem": "assets/img/full/p078.webp",
+   "miniatura": "assets/img/th/p078.webp",
+   "ordem": 6
+  },
+  {
+   "id": "aud",
+   "nome": "Auditórios e treinamento",
+   "curto": "Auditório",
+   "imagem": "assets/img/full/p043.webp",
+   "miniatura": "assets/img/th/p043.webp",
+   "ordem": 7
+  }
+ ]
+}

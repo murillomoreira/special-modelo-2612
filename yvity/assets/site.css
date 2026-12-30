@@ -194,3 +194,73 @@ footer .x a{color:var(--mist);font:italic 400 24px var(--serif);text-decoration:
 
 /* visualizador: cursor sempre visivel */
 .lbx,.lbx *{cursor:default}.lbx button,.lbx .nv,.lbx .ths button,.lbx .tools button{cursor:pointer}.lbx .stage,.lbx .stg{cursor:zoom-out}.lbx figure img{cursor:default}
+
+/* ---- hero: slideshow com movimento de camera (so transform e opacity) ---- */
+[data-hs] .s{position:absolute;inset:0;opacity:0;transform:translate3d(2.4%,0,0);transition:opacity 1.1s ease,transform 1.4s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+[data-hs] .s.on{opacity:1;transform:none;z-index:1}
+[data-hs] .s.prev{opacity:0;transform:translate3d(-2.4%,0,0);z-index:0}
+[data-hs] .s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02)}
+[data-hs] .s.on img,[data-hs] .s.prev img{will-change:transform}
+[data-hs] .s.k0.on img,[data-hs] .s.k0.prev img{animation:hsk0 var(--d,7.3s) linear both}
+[data-hs] .s.k1.on img,[data-hs] .s.k1.prev img{animation:hsk1 var(--d,7.3s) linear both}
+[data-hs] .s.k2.on img,[data-hs] .s.k2.prev img{animation:hsk2 var(--d,7.3s) linear both}
+[data-hs] .s.k3.on img,[data-hs] .s.k3.prev img{animation:hsk3 var(--d,7.3s) linear both}
+@keyframes hsk0{from{transform:scale(1.02) translate3d(.8%,.5%,0)}to{transform:scale(1.06) translate3d(-.8%,-.5%,0)}}
+@keyframes hsk1{from{transform:scale(1.06) translate3d(-.8%,.4%,0)}to{transform:scale(1.02) translate3d(.8%,-.4%,0)}}
+@keyframes hsk2{from{transform:scale(1.02) translate3d(-.8%,-.5%,0)}to{transform:scale(1.06) translate3d(.8%,.5%,0)}}
+@keyframes hsk3{from{transform:scale(1.06) translate3d(.8%,-.4%,0)}to{transform:scale(1.02) translate3d(-.8%,.4%,0)}}
+[data-hs].hold .s img,[data-hs].off .s img,[data-hs].hold .hs-prog b,[data-hs].off .hs-prog b{animation-play-state:paused}
+.hs-prog{display:flex;gap:6px;margin-bottom:12px}
+.hs-prog button{flex:1 1 0;max-width:96px;height:16px;position:relative;background:none;border:0;padding:0;cursor:pointer}
+.hs-prog button:before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:rgba(255,255,255,.3)}
+.hs-prog b{position:absolute;left:0;right:0;top:7px;height:2px;background:var(--hsc,#fff);transform:scaleX(0);transform-origin:left}
+.hs-prog .done b{transform:scaleX(1)}
+.hs-prog .run b{animation:hsprog var(--iv,5.5s) linear forwards}
+@keyframes hsprog{to{transform:scaleX(1)}}
+.hs-row{display:flex;align-items:flex-end;justify-content:space-between;gap:22px}
+.hs-num{font:600 13px/1 var(--mono,ui-monospace,Consolas,monospace);letter-spacing:.12em;color:#fff;white-space:nowrap;padding-bottom:8px}
+.hs-num b{font-size:20px;font-weight:700}.hs-num span{opacity:.6}
+.hs-cap{flex:1;min-width:0;display:flex;align-items:baseline;gap:2px 20px;flex-wrap:wrap}
+.hs-t{overflow:hidden;padding:.24em 0 .14em}
+.hs-t span{display:block}
+.hs-cap.ani .hs-t span{animation:hst .75s cubic-bezier(.2,.7,.2,1) both}
+.hs-cap.ani .hs-l,.hs-cap.ani .hs-a{animation:hsl .8s .15s ease both}
+@keyframes hst{from{transform:translate3d(0,115%,0)}to{transform:none}}
+@keyframes hsl{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
+.hs-ctl{display:flex;gap:10px}
+.hs-ctl[hidden],.hs-a[hidden]{display:none}
+.hs-ctl button{width:40px;height:40px;border:1px solid rgba(255,255,255,.4);background:rgba(10,10,11,.35);color:#fff;font-size:16px;line-height:1;cursor:pointer;border-radius:50%;padding:0}
+.hs-ctl button:hover{background:#fff;color:#000}
+@media (prefers-reduced-motion:reduce){
+ [data-hs] .s img{animation:none!important}
+ [data-hs] .s,[data-hs] .s.prev{transform:none!important;transition:opacity .5s}
+ .hs-cap.ani .hs-t span,.hs-cap.ani .hs-l,.hs-cap.ani .hs-a{animation:none}
+}
+
+/* Yvity: hero com moldura em arco */
+.hs{position:relative;background:var(--k,#060807);min-height:100svh;display:flex;align-items:center;overflow:visible;--hsc:#cfe6e3}
+.hs-in{position:relative;width:min(1480px,100% - clamp(36px,7vw,120px));margin:0 auto;padding:calc(var(--hd,72px) + 28px) 0 clamp(36px,6vh,64px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(26px,4.4vw,80px);align-items:center}
+.hs-k{font:500 11.5px/1.4 var(--sans);letter-spacing:.36em;text-transform:uppercase;color:var(--mist,#cfe6e3)}
+.hs h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,min(7.4vw,15vh),124px);line-height:1.1;margin:16px 0 22px;color:#fff;overflow:visible;padding-bottom:.06em}
+.hs h1 em{display:block;font-style:italic;color:var(--mist,#cfe6e3)}
+.hs-sub{max-width:440px;font:300 clamp(16px,1.25vw,19px)/1.6 var(--sans);color:#eef2f0;margin:0 0 6px}
+.hs-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.hs-cta .btn{margin-top:12px}
+.hs-fig{min-width:0}
+.hs-frame{position:relative;width:100%;max-width:1180px;margin-left:auto;aspect-ratio:3/2;overflow:hidden;isolation:isolate;background:#0b100f;border-radius:50% 50% 0 0 / 46% 46%  0 0}
+.hs-ui{max-width:1180px;margin:16px 0 0 auto}
+.hs-t span{font:400 italic clamp(26px,2.6vw,38px)/1.05 var(--serif);color:#fff}
+.hs-l{color:var(--mist,#cfe6e3);font:400 14px/1.4 var(--sans)}
+.hs-a{color:var(--mist,#cfe6e3);font:500 11px/1.2 var(--sans);letter-spacing:.24em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid #cfe6e388}
+.hs-a:hover{color:#fff}
+.hs-pg{min-height:0;display:block;padding:0}
+.hs-pg .hs-in{display:block;padding:0}
+.hs-pg .hs-frame,.hs-pg .hs-ui{margin-left:auto;margin-right:auto}
+@media(max-width:900px){
+ .hs{min-height:0}
+ .hs-in{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:calc(var(--hd,72px) + 14px)}
+ .hs-fig{order:-1}
+ .hs-frame,.hs-ui{margin-left:0;margin-right:0}
+ .hs-l{display:none}
+ .hs-t span{font-size:24px}
+}
