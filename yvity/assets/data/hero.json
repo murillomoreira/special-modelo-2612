@@ -2,47 +2,47 @@
  "intervalo": 5.5,
  "slides": [
   {
-   "imagem": "assets/img/full/y036.webp",
+   "imagem": "assets/img/ph/y036.jpg",
    "alt": "Cozinha em corredor com eletros embutidos",
    "titulo": "Cozinha",
    "legenda": "Corredor com eletros embutidos",
-   "link": "ambientes.html#cozinha",
+   "link": "ambientes.html",
    "link_texto": "Ver ambiente",
    "ordem": 1
   },
   {
-   "imagem": "assets/img/full/y037.webp",
-   "alt": "Cozinha com armários em madeira e laca branca",
-   "titulo": "Cozinha",
-   "legenda": "Madeira e laca branca",
-   "link": "ambientes.html#cozinha",
+   "imagem": "assets/img/ph/y031.jpg",
+   "alt": "Sala com mesa de jantar e cantinho de trabalho",
+   "titulo": "Estar e jantar",
+   "legenda": "Mesa de jantar e um canto de trabalho",
+   "link": "ambientes.html",
    "link_texto": "Ver ambiente",
    "ordem": 2
   },
   {
-   "imagem": "assets/img/full/y059.webp",
+   "imagem": "assets/img/ph/y059.jpg",
    "alt": "Estar com painel em pedra e rack em ripado",
    "titulo": "Estar",
    "legenda": "Painel em pedra e rack em ripado",
-   "link": "ambientes.html#estar",
+   "link": "ambientes.html",
    "link_texto": "Ver ambiente",
    "ordem": 3
   },
   {
-   "imagem": "assets/img/full/y056.webp",
+   "imagem": "assets/img/ph/y056.jpg",
    "alt": "Cozinha com iluminação sob os armários",
    "titulo": "Cozinha",
    "legenda": "Luz desenhada sob os armários",
-   "link": "ambientes.html#cozinha",
+   "link": "ambientes.html",
    "link_texto": "Ver ambiente",
    "ordem": 4
   },
   {
-   "imagem": "assets/img/full/y024.webp",
-   "alt": "Estar com sofá, painel e rack",
-   "titulo": "Estar",
-   "legenda": "Sofá, painel e rack",
-   "link": "ambientes.html#estar",
+   "imagem": "assets/img/ph/y021.jpg",
+   "alt": "Varanda com vista da cidade ao anoitecer",
+   "titulo": "Varanda",
+   "legenda": "A cidade ao anoitecer",
+   "link": "ambientes.html",
    "link_texto": "Ver ambiente",
    "ordem": 5
   }

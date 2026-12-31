@@ -1,4 +1,0 @@
-hero.json = slides do topo da home. Cada slide: imagem, alt, titulo (aparece animado), legenda, link e link_texto (opcionais), ordem.
-intervalo = segundos por slide. Passa sozinho, em loop; pausa ao segurar/tocar. Movimento de camera so com transform (leve).
-Nao ampliamos fotos: use imagens com pelo menos 1600 px de largura (Special) ou 1280 px (Yvity).
-Publicado, o site le o JSON direto. Abrindo do disco (file://) o navegador bloqueia fetch e o site usa assets/data/data.js (copia).
